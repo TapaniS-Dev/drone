@@ -2,13 +2,31 @@
 import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
 
+
+const pageTitle = 'Vähän minusta'
+
+const tietoja = {
+  etuNimi: 'Tapani',
+  maa: 'Suomi',
+  ammatti: 'kartoittaja',
+  harrastukset: ['valokuvaus', 'musiikki', 'hiihto', 'tekniikka']
+}
+
+const taidot = ['HTML', 'CSS', 'JavaScript', 'Astro', 'Java', 'Python']
+
+const iloinen = true;
+const valmis = false;
+const päämäärä = 3;
+
+
+
 // Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
 // Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
 ---
 
-<a href="/">Home</a>
-<a href="/about/">About</a>
-<a href="/blog/">Blog</a>
+<a href="/">Koti</a>
+<a href="/about/">Tietoa</a>
+<a href="/blog/">Blogi</a>
 
 <html lang="en">
   <head>
@@ -16,10 +34,10 @@ import Layout from '../layouts/Layout.astro';
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} >
-    <title>Astro</title>
+    <title>{pageTitle}</title>
   </head>
   <body>
-    <h1>About</h1>
+    <h1>{pageTitle}</h1>
 	<h1>My Astro Site</h1>
     <h1>Vähän minusta</h1>
     <h2>... ja minun uudesta Astro sivustostosta!</h2>
@@ -27,6 +45,22 @@ import Layout from '../layouts/Layout.astro';
     <p>Työstän läpi Astron johdanto tutoriaalia. Tämä on ensimmäinen oma sivu.</p>
 
     <p>Tämä sivusto päivittyy tutoriaalissa etenemiseni mukaan, joten käy katsomassa päivityksiä.</p>
+
+    <p>Ohessa vähän tietoja minusta:</p>
+    <ul>
+      <li>Nimeni on {tietoja.etuNimi}.</li>
+      <li>Asun maassa {tietoja.maa} ja olen ammatiltani {tietoja.ammatti}.</li>
+      {tietoja.harrastukset.length >= 2 && <li>Kaksi harrastustani on: {tietoja.harrastukset[0]} ja {tietoja.harrastukset[1]}</li>}
+    </ul>
+    <p>Taitojani ovat:</p>
+    <ul>
+      {taidot.map((taito) => <li>{taito}</li>)}
+    </ul>
+
+    {iloinen && <p>Olen iloinen oppiessani Astroa!</p>}
+    {valmis && <p>Sain valmiiksi tämän tutoriaalin!</p>}
+    {päämäärä === 3 ? <p>Päämäräni on saada sivut valmiiksi kolmessa päivässä.</p> : <p>Päämääräni ei ole 3 päivää.</p>}
+
   </body>
 </html>
 <Layout>

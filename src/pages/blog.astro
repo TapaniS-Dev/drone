@@ -1,6 +1,10 @@
-<a href="/">Home</a>
-<a href="/about/">About</a>
-<a href="/blog/">Blog</a>
+---
+const sivunOtsikko = 'Astron Oppimis Sivu'
+---
+
+<a href="/">Koti</a>
+<a href="/about/">Tietoa</a>
+<a href="/blog/">Blogi</a>
 
 <html lang="en">
   <head>
@@ -8,11 +12,16 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} >
-    <title>Astro</title>
+    <title>{sivunOtsikko}</title>
   </head>
   <body>
-    <h1>Astro</h1>
+    <h1>{sivunOtsikko}</h1>
 	<h1>Minun Astro Opiskelu Blogiloi</h1>
     <p>Tänne teen postauksia oppiessani Astroa.</p>
+    <ul>
+      <li><a href="/posts/post-1/">Postaus 1</a></li>
+      <li><a href="/posts/post-2/">Postaus 2</a></li>
+      <li><a href="/posts/post-3/">Postaus 3</a></li>
+    </ul>
   </body>
 </html>
